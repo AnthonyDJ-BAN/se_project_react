@@ -4,15 +4,23 @@
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 1000;
   background-color: #0000004d;
   display: flex;
   justify-content: center;
   align-items: center;
   visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
 }
 
 .modal__opened {
   visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .modal__content {
@@ -137,4 +145,56 @@
 .modal__submit:hover {
   background-color: #000;
   opacity: 60%;
+}
+
+.modal__submit-btns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal__switch-btn {
+  font-family: "Cabinet Grotesk", sans-serif, system-ui;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #00000080;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.modal__switch-btn:hover {
+  color: #000000;
+}
+
+.modal__error {
+  font-family: "Cabinet Grotesk", sans-serif, system-ui;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #ff4d00;
+  margin-bottom: 16px;
+}
+
+.modal__label_type_error {
+  color: #ff4d00;
+}
+
+.modal__input_type_error {
+  color: #ff4d00;
+  border-bottom-color: #ff4d00;
+}
+
+.modal__submit:disabled {
+  background-color: #0000004d;
+  color: #ffffff;
+  cursor: default;
+  opacity: 1;
+}
+
+.modal__submit:disabled:hover {
+  background-color: #0000004d;
+  opacity: 1;
 }

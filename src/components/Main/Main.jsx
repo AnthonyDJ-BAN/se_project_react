@@ -4,7 +4,7 @@ import ItemCard from "../ItemCard/ItemCard";
 import { useContext } from "react";
 import CurrentTempUnitContext from "../../contexts/CurrentTempUnitContexts";
 
-function Main({ weatherData, handleCard, clothingItems = [] }) {
+function Main({ weatherData, handleCard, clothingItems = [], onCardLike }) {
   const { currentTempUnit } = useContext(CurrentTempUnitContext);
 
   return (
@@ -23,7 +23,12 @@ function Main({ weatherData, handleCard, clothingItems = [] }) {
             })
             .map((item) => {
               return (
-                <ItemCard key={item._id} item={item} onCard={handleCard} />
+                <ItemCard
+                  key={item._id}
+                  item={item}
+                  onCard={handleCard}
+                  onCardLike={onCardLike}
+                />
               );
             })}
         </ul>

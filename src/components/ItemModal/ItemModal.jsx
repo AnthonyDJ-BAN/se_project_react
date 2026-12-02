@@ -1,9 +1,17 @@
-import { useState } from "react";
-import closeIcon from "../../assets/close-btn-white.svg";
+import { useContext, useState } from "react";
+import closeIcon from "../../assets/close-btn.svg";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 import "./ItemModal.css";
 
 function ItemModal({ activeModal, handleClose, card, handleDelete }) {
+  const currentUser = useContext(CurrentUserContext);
   const [showConfirm, setShowConfirm] = useState(false);
+
+  const isOwn = Boolean(currentUser && card && card.owner === currentUser._id);
+
+  const itemDeleteButtonClassName = `modal__delete-btn ${
+    isOwn ? "" : "modal__delete-btn_hidden"
+  }`;
 
   const onClose = () => {
     setShowConfirm(false);
@@ -46,13 +54,15 @@ function ItemModal({ activeModal, handleClose, card, handleDelete }) {
                 <h2 className="modal__caption">{card.name}</h2>
                 <p className="modal__weather">Weather: {card.weather}</p>
               </div>
-              <button
-                type="button"
-                className="modal__delete-btn"
-                onClick={() => setShowConfirm(true)}
-              >
-                Delete item
-              </button>
+              {isOwn && (
+                <button
+                  type="button"
+                  className={itemDeleteButtonClassName}
+                  onClick={() => setShowConfirm(true)}
+                >
+                  Delete item
+                </button>
+              )}
             </div>
           </div>
         ) : (

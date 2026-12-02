@@ -17,6 +17,9 @@ const AddItemModal = ({ isOpen, onAddItem, handleClose }) => {
     onAddItem(values);
   }
 
+  const isFormInvalid =
+    !values.name.trim() || !values.imageUrl.trim() || !values.weatherType;
+
   return (
     <ModalWithForm
       title="New garment"
@@ -25,6 +28,7 @@ const AddItemModal = ({ isOpen, onAddItem, handleClose }) => {
       handleClose={handleClose}
       onSubmit={handleSubmit}
       isOpen={isOpen}
+      isDisabled={isFormInvalid}
     >
       <label htmlFor="name" className="modal__label">
         Name{" "}
@@ -44,7 +48,7 @@ const AddItemModal = ({ isOpen, onAddItem, handleClose }) => {
       <label htmlFor="imageUrl" className="modal__label">
         Image{" "}
         <input
-          type="text"
+          type="url"
           className="modal__input"
           name="imageUrl"
           id="imageUrl"
@@ -63,7 +67,9 @@ const AddItemModal = ({ isOpen, onAddItem, handleClose }) => {
             type="radio"
             className="modal__radio-input"
             value="hot"
+            checked={values.weatherType === "hot"}
             onChange={handleChange}
+            required
           />{" "}
           Hot
         </label>
@@ -74,6 +80,7 @@ const AddItemModal = ({ isOpen, onAddItem, handleClose }) => {
             type="radio"
             className="modal__radio-input"
             value="warm"
+            checked={values.weatherType === "warm"}
             onChange={handleChange}
           />{" "}
           Warm
@@ -85,6 +92,7 @@ const AddItemModal = ({ isOpen, onAddItem, handleClose }) => {
             type="radio"
             className="modal__radio-input"
             value="cold"
+            checked={values.weatherType === "cold"}
             onChange={handleChange}
           />{" "}
           Cold
