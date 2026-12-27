@@ -1,4 +1,6 @@
-export const baseUrl = "http://localhost:3001";
+export const baseUrl = import.meta.env.PROD
+  ? "https://api.wtwrPJ.twilightparadox.com"
+  : "http://localhost:3001";
 
 export const headers = {
   "Content-Type": "application/json",

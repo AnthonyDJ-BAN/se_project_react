@@ -3,9 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage": "https://wtwrPJ.twilightparadox.com",
   "scripts": {
     "dev": "vite --open",
     "build": "vite build",
+    "deploy": "npm run build && scp -r ./dist/* anthonydj678@34.135.16.101:/home/anthonydj678/frontend",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
