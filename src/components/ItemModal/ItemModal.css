@@ -96,7 +96,6 @@
 .modal__close_type_confirm .modal__close-icon {
   width: 16px;
   height: 16px;
-  filter: brightness(0);
   opacity: 0.3;
 }
 
